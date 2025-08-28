@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Purpose - Live Flow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Live Flow</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="discover.html"><i class="fas fa-compass"></i> Discover</a></li>
+                    <li><a href="updates.html"><i class="fas fa-newspaper"></i> Updates</a></li>
+                    <li><a href="#"><i class="fas fa-broadcast-tower"></i> Go Live</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Purpose Selection Content -->
+    <div class="container main-content">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>How will you use Live Flow?</h2>
+                    <p>Select what best describes your streaming goals</p>
+                </div>
+                
+                <div class="purpose-grid">
+                    <div class="purpose-card" onclick="window.location.href='verification.html'">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>Gaming</h3>
+                        <p>Stream your gameplay and connect with other gamers</p>
+                    </div>
+                    
+                    <div class="purpose-card" onclick="window.location.href='verification.html'">
+                        <i class="fas fa-music"></i>
+                        <h3>Music & Arts</h3>
+                        <p>Share your creative process and performances</p>
+                    </div>
+                    
+                    <div class="purpose-card" onclick="window.location.href='verification.html'">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Education</h3>
+                        <p>Teach and share knowledge with your audience</p>
+                    </div>
+                    
+                    <div class="purpose-card" onclick="window.location.href='verification.html'">
+                        <i class="fas fa-microphone"></i>
+                        <h3>Talk Show</h3>
+                        <p>Host discussions and interviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Subscription Plans – Live Flow</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- external CSS -->
+  <link rel="stylesheet" href="styles/subscription.css"/>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <header><a href="profile.html"><i class="fas fa-arrow-left"></i></a></header>
+  <button id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+</header>
+
+
+
+<!-- Mobile slide-in nav -->
+<nav id="mobileNav">
+  <button id="mobileNavClose"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="discover.html"><i class="fas fa-compass"></i> Discover</a></li>
+    <li><a href="updates.html"><i class="fas fa-newspaper"></i> Updates</a></li>
+    <li><a href="#"><i class="fas fa-broadcast-tower"></i> Go Live</a></li>
+    <li><a href="subscription.html" class="active"><i class="fas fa-crown"></i> Subscription</a></li>
+    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    <li><a href="#"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main>
+  <h1>Subscription Plans</h1>
+
+  <!-- Current plan banner -->
+  <div class="current-plan-banner">
+    <h3>Your Current Plan</h3>
+    <div class="plan-badge free">Free Plan</div>
+    <p>Upgrade to unlock premium features and support creators.</p>
+  </div>
+
+  <!-- Plans -->
+  <div class="plans-grid">
+    <div class="plan-card">
+      <h2>Free</h2>
+      <div class="plan-price">$0<span>/month</span></div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> 720p streaming</li>
+        <li><i class="fas fa-check"></i> Basic chat</li>
+        <li><i class="fas fa-times"></i> No ad-free</li>
+        <li><i class="fas fa-times"></i> No custom emotes</li>
+      </ul>
+      <button class="btn btn-outline" disabled>Current</button>
+    </div>
+
+    <div class="plan-card">
+      <h2>Basic</h2>
+      <div class="plan-price">$4.99<span>/month</span></div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> HD 1080p</li>
+        <li><i class="fas fa-check"></i> Ad-free</li>
+        <li><i class="fas fa-check"></i> 30-day storage</li>
+      </ul>
+      <button class="btn btn-primary" onclick="upgrade('Basic')">Upgrade</button>
+    </div>
+
+    <div class="plan-card">
+      <h2>Standard</h2>
+      <div class="plan-price">$9.99<span>/month</span></div>
+      <ul class="plan-features">
+        <li><i class="fas fa-check"></i> Full HD +</li>
+        <li><i class="fas fa-check"></i> 90-day storage</li>
+        <li><i class="fas fa-check"></i> Priority support</li>
+      </ul>
+      <button class="btn btn-primary" onclick="upgrade('Standard')">Upgrade</button>
+    </div>
+  </div>
+
+  <!-- FAQ accordion -->
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How does billing work? <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Your subscription will automatically renew at the end of each billing period unless you cancel. You can change or cancel your plan at any time from your account settings.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Can I change my plan anytime? <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, you can upgrade or downgrade instantly. Upgrades take effect immediately; downgrades apply at the next billing cycle.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        What payment methods do you accept? <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>We accept all major credit cards, PayPal, Apple Pay, Google Pay, and regional wallets. All transactions are secure and encrypted.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I cancel my subscription? <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Head to Settings → Billing → Cancel Plan. You’ll keep premium features until the end of your current billing period.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- bottom nav -->
+
+
+<script>
+/* hamburger menu */
+const mobileBtn = document.getElementById('mobileMenuBtn');
+const mobileNav = document.getElementById('mobileNav');
+const overlay = document.getElementById('overlay');
+const closeBtn = document.getElementById('mobileNavClose');
+
+function toggleMenu(open) {
+  mobileNav.classList.toggle('open', open);
+  overlay.classList.toggle('open', open);
+}
+mobileBtn.onclick = () => toggleMenu(true);
+closeBtn.onclick = () => toggleMenu(false);
+overlay.onclick = () => toggleMenu(false);
+
+/* FAQ accordion */
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+
+/* dummy upgrade */
+function upgrade(plan) {
+  alert(`You selected the ${plan} plan. Payment modal would open here.`);
+}
+
+function logout() {
+  localStorage.clear();
+  location.href = 'index.html';
+}
+</script>
+</body>
+</html>

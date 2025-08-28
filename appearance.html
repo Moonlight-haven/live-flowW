@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Appearance – Live Flow</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{--primary:#9147ff;--dark:#0e0e10;--card:#18181b;--border:#3a3a3d;--text:#efeff1;--muted:#adadb8;--radius:12px}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+    body{background:var(--dark);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    header{background:var(--card);padding:14px 16px;display:flex;align-items:center}
+    header a{color:var(--text);font-size:20px;margin-right:12px}
+    h1{font-size:22px;font-weight:600}
+    .tab-bar{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--border)}
+    .tab{white-space:nowrap;padding:14px 18px;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;font-size:15px;text-decoration:none}
+    .tab.active{color:var(--primary);border-color:var(--primary)}
+    main{flex:1;padding:16px;max-width:600px;margin:auto;width:100%;padding-bottom:80px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+    h2{font-size:20px;margin-bottom:15px}
+    .themes{display:flex;gap:16px;flex-wrap:wrap}
+    .theme{flex:1 1 120px;text-align:center;border:2px solid transparent;border-radius:var(--radius);padding:8px;cursor:pointer}
+    .theme.active{border-color:var(--primary)}
+    .preview{height:80px;border-radius:8px;margin-bottom:8px}
+    .dark{background:#111}
+    .light{background:#f5f5f5}
+    .auto{background:linear-gradient(90deg,#111 50%,#f5f5f5 50%)}
+    .btn{width:100%;padding:14px;border:none;border-radius:var(--radius);background:var(--primary);color:#fff;font-size:16px;font-weight:600}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000a;padding:12px 20px;border-radius:var(--radius);display:none}
+    .toast.show{display:block;animation:fade .3s}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+  </style>
+</head>
+<body>
+<header><a href="profile.html"><i class="fas fa-arrow-left"></i></a><h1>Appearance</h1></header>
+
+<nav class="tab-bar">
+  <a href="account.html"   class="tab">Account</a>
+  <a href="privacy.html"   class="tab">Privacy</a>
+  <a href="notifications.html" class="tab">Alerts</a>
+  <a href="appearance.html" class="tab active">Theme</a>
+  <a href="streaming.html"  class="tab">Stream</a>
+</nav>
+
+<main>
+  <div class="card">
+    <h2>Theme</h2>
+    <div class="themes">
+      <div class="theme active" onclick="setTheme('dark')">
+        <div class="preview dark"></div>
+        <span>Dark</span>
+      </div>
+      <div class="theme" onclick="setTheme('light')">
+        <div class="preview light"></div>
+        <span>Light</span>
+      </div>
+      <div class="theme" onclick="setTheme('auto')">
+        <div class="preview auto"></div>
+        <span>System</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Player Settings</h2>
+    <label>Default Quality
+      <select id="quality" class="btn" style="margin-top:6px;background:var(--card);border:1px solid var(--border)">
+        <option>Auto</option><option>1080p</option><option>720p</option><option>480p</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="autoplay" checked> Autoplay videos</label>
+    <label><input type="checkbox" id="theater"> Default to theater mode</label>
+    <button class="btn" onclick="saveAppearance()">Save Settings</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = (m) => {
+    const t = document.getElementById('toast');
+    t.textContent = m; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  };
+  const setTheme = (t) => {
+    document.querySelectorAll('.theme').forEach(el=>el.classList.remove('active'));
+    document.querySelector(`.theme[onclick*="${t}"]`).classList.add('active');
+    document.body.setAttribute('data-theme',t);
+    localStorage.setItem('theme',t);
+    toast('Theme: '+t);
+  };
+  const saveAppearance = () => toast('Appearance saved');
+  if(localStorage.theme) setTheme(localStorage.theme);
+</script>
+</body>
+</html>

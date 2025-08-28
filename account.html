@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Account – Live Flow</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{--primary:#9147ff;--dark:#0e0e10;--card:#18181b;--border:#3a3a3d;--text:#efeff1;--muted:#adadb8;--danger:#eb0400;--success:#00d084;--radius:12px}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+    body{background:var(--dark);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    header{background:var(--card);padding:14px 16px;display:flex;align-items:center}
+    header a{color:var(--text);font-size:20px;margin-right:12px}
+    h1{font-size:22px;font-weight:600}
+    /* Mobile tab-bar */
+    .tab-bar{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--border)}
+    .tab{white-space:nowrap;padding:14px 18px;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;font-size:15px;text-decoration:none}
+    .tab.active{color:var(--primary);border-color:var(--primary)}
+    main{flex:1;padding:16px;max-width:600px;margin:auto;width:100%;padding-bottom:80px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+    h2{font-size:20px;margin-bottom:15px;display:flex;align-items:center}
+    h2 i{margin-right:8px;color:var(--primary)}
+    .form-group{margin-bottom:15px}
+    label{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
+    .form-control{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--border);background:var(--dark);color:var(--text);font-size:16px}
+    small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+    .btn{width:100%;padding:14px;border:none;border-radius:var(--radius);font-size:16px;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-danger{background:var(--danger);color:#fff}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .password-strength{margin-top:6px;height:5px;border-radius:3px;background:var(--border);overflow:hidden}
+    .strength-fill{height:100%;width:0%;transition:.3s}
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+    .modal.show{display:flex}
+    .modal-content{background:var(--card);border-radius:var(--radius);padding:24px;width:100%;max-width:340px}
+    .modal-buttons{display:flex;gap:10px;margin-top:16px}
+    .modal-buttons button{flex:1;padding:12px;border:none;border-radius:8px;font-weight:600}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000a;padding:12px 20px;border-radius:var(--radius);display:none}
+    .toast.show{display:block;animation:fade .3s}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+  </style>
+</head>
+<body>
+
+<header><a href="profile.html"><i class="fas fa-arrow-left"></i></a><h1>Account</h1></header>
+
+<!-- Mobile tab-bar -->
+<nav class="tab-bar">
+  <a href="account.html"   class="tab active">Account</a>
+  <a href="privacy.html"   class="tab">Privacy</a>
+  <a href="notifications.html" class="tab">Alerts</a>
+  <a href="appearance.html" class="tab">Theme</a>
+  <a href="streaming.html"  class="tab">Stream</a>
+</nav>
+
+<main>
+  <!-- Profile -->
+  <div class="card">
+    <h2><i class="fas fa-user-circle"></i> Profile</h2>
+    <div class="form-group">
+      <label>Display Name</label>
+      <input id="displayName" class="form-control" placeholder="StreamerPro99"/>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <input id="username" class="form-control" placeholder="@username"/>
+    </div>
+    <div class="form-group">
+      <label>Bio</label>
+      <textarea id="bio" class="form-control" rows="3" placeholder="Tell viewers about yourself…"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+  </div>
+
+  <!-- Email -->
+  <div class="card">
+    <h2><i class="fas fa-envelope"></i> Email Address</h2>
+    <div class="form-group">
+      <label>New Email</label>
+      <input type="email" id="newEmail" class="form-control" placeholder="you@example.com"/>
+    </div>
+    <button class="btn btn-primary" onclick="updateEmail()">Request Change</button>
+  </div>
+
+  <!-- Password -->
+  <div class="card">
+    <h2><i class="fas fa-key"></i> Change Password</h2>
+    <div class="form-group">
+      <label>Current Password</label>
+      <input type="password" id="curPass" class="form-control" placeholder="••••••"/>
+    </div>
+    <div class="form-group">
+      <label>New Password</label>
+      <input type="password" id="newPass" class="form-control" placeholder="8+ characters"/>
+      <div class="password-strength"><div class="strength-fill" id="strengthBar"></div></div>
+      <small id="strengthTxt">Password strength</small>
+    </div>
+    <div class="form-group">
+      <label>Confirm New Password</label>
+      <input type="password" id="confPass" class="form-control" placeholder="Re-type password"/>
+    </div>
+    <button class="btn btn-primary" onclick="changePassword()">Change Password</button>
+  </div>
+
+  <!-- Danger -->
+  <div class="card danger-zone">
+    <h2><i class="fas fa-exclamation-triangle"></i> Account Actions</h2>
+    <button class="btn btn-outline" onclick="exportData()">Export Data</button>
+    <button class="btn btn-danger" style="margin-top:10px" onclick="openDeleteModal()">Delete Account</button>
+  </div>
+</main>
+
+<!-- Delete Modal -->
+<div class="modal" id="deleteModal">
+  <div class="modal-content">
+    <h3>Delete Account?</h3>
+    <p>Type <strong>delete my account</strong> to confirm.</p>
+    <input id="deleteText" class="form-control" placeholder="Type here"/>
+    <div class="modal-buttons">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- helper ---------- */
+const toast = m => {
+  const t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+};
+const closeModal = () => document.getElementById('deleteModal').classList.remove('show');
+
+/* ---------- profile ---------- */
+function loadProfile(){
+  const p = JSON.parse(localStorage.getItem('liveFlowProfile') || '{}');
+  document.getElementById('displayName').value = p.displayName || '';
+  document.getElementById('username').value = p.username || '';
+  document.getElementById('bio').value = p.bio || '';
+}
+function saveProfile(){
+  const data = {
+    displayName: document.getElementById('displayName').value,
+    username: document.getElementById('username').value,
+    bio: document.getElementById('bio').value
+  };
+  localStorage.setItem('liveFlowProfile', JSON.stringify(data));
+  toast('Profile saved');
+}
+
+/* ---------- email ---------- */
+function updateEmail(){
+  const email = document.getElementById('newEmail').value;
+  if(!email.includes('@')) return toast('Valid email required');
+  toast('Verification link sent to ' + email);
+}
+
+/* ---------- password ---------- */
+document.getElementById('newPass').addEventListener('input', e=>{
+  const v = e.target.value;
+  let score = 0, color = '#eb0400', txt = 'Weak';
+  if(v.length>=8) score++;
+  if(/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+  if(/\d/.test(v)) score++;
+  if(/[^a-zA-Z0-9]/.test(v)) score++;
+  if(score===2){color='#eab300';txt='Medium';}
+  if(score>=3){color='#00d084';txt='Strong';}
+  const pct = (score/4)*100;
+  document.getElementById('strengthBar').style.width = pct + '%';
+  document.getElementById('strengthBar').style.background = color;
+  document.getElementById('strengthTxt').textContent = txt + ' password';
+});
+function changePassword(){
+  const cur = document.getElementById('curPass').value;
+  const neu = document.getElementById('newPass').value;
+  const con = document.getElementById('confPass').value;
+  if(!cur || !neu || !con) return toast('All fields required');
+  if(neu!==con) return toast('Passwords do not match');
+  if(neu.length<8) return toast('Minimum 8 characters');
+  toast('Password changed');
+  document.getElementById('curPass').value='';
+  document.getElementById('newPass').value='';
+  document.getElementById('confPass').value='';
+}
+
+/* ---------- danger ---------- */
+function exportData(){ toast('Data export started – check your email'); }
+function openDeleteModal(){ document.getElementById('deleteModal').classList.add('show'); }
+function confirmDelete(){
+  if(document.getElementById('deleteText').value.trim().toLowerCase()!=='delete my account')
+    return toast('Text does not match');
+  localStorage.clear();
+  toast('Account deleted');
+  setTimeout(()=>location.href='index.html',1200);
+}
+
+/* init */
+loadProfile();
+</script>
+</body>
+</html>

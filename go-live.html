@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Live - Live Flow</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/go-live.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="main.html" class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Live Flow</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="discover.html"><i class="fas fa-compass"></i> Discover</a></li>
+                    <li><a href="updates.html"><i class="fas fa-newspaper"></i> Updates</a></li>
+                    <li><a href="go-live.html" class="active"><i class="fas fa-broadcast-tower"></i> Go Live</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-profile">
+                <img src="https://placehold.co/40x40/9147ff/ffffff?text=U" alt="User" class="user-avatar" id="headerAvatar">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="stream-setup-container">
+            <h1 class="section-title"><i class="fas fa-broadcast-tower"></i> Go Live</h1>
+            
+            <div class="stream-setup-card">
+                <h2>Setup Your Live Stream</h2>
+                <p>Configure your stream settings before going live</p>
+                
+                <!-- Stream Preview -->
+                <div class="stream-preview" id="streamPreview">
+                    <div class="stream-preview-placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Stream preview will appear here</p>
+                    </div>
+                </div>
+                
+                <!-- Stream Title -->
+                <div class="form-group">
+                    <label for="streamTitle">Stream Title</label>
+                    <input type="text" id="streamTitle" class="form-control" placeholder="Enter a title for your stream" value="My Awesome Stream">
+                </div>
+                
+                <!-- Stream Description -->
+                <div class="form-group">
+                    <label for="streamDescription">Stream Description</label>
+                    <textarea id="streamDescription" class="form-control" placeholder="Describe what your stream is about">Join me for some great content and conversation!</textarea>
+                </div>
+                
+                <!-- Quality Options -->
+                <div class="form-group">
+                    <label>Stream Quality</label>
+                    <div class="quality-options">
+                        <div class="quality-option selected" data-quality="360p">
+                            <h4>360p</h4>
+                            <p>Basic quality</p>
+                            <p>Recommended for mobile viewers</p>
+                        </div>
+                        <div class="quality-option" data-quality="480p">
+                            <h4>480p</h4>
+                            <p>Standard definition</p>
+                            <p>Good for most viewers</p>
+                        </div>
+                        <div class="quality-option" data-quality="720p">
+                            <h4>720p</h4>
+                            <p>High definition</p>
+                            <p>Best for gaming streams</p>
+                        </div>
+                        <div class="quality-option" data-quality="1080p">
+                            <h4>1080p</h4>
+                            <p>Full HD</p>
+                            <p>Premium streaming experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FPS Selection -->
+                <div class="form-group">
+                    <label for="fpsSelect">Frames Per Second (FPS)</label>
+                    <select id="fpsSelect" class="form-control">
+                        <option value="30">30 FPS (Standard)</option>
+                        <option value="60">60 FPS (Smooth)</option>
+                    </select>
+                </div>
+                
+                <!-- Category Selection -->
+                <div class="form-group">
+                    <label for="streamCategory">Stream Category</label>
+                    <select id="streamCategory" class="form-control">
+                        <option value="gaming">Gaming</option>
+                        <option value="music">Music & Performance</option>
+                        <option value="talk">Talk Show & Podcast</option>
+                        <option value="creative">Creative & Art</option>
+                        <option value="education">Education & Tutorials</option>
+                        <option value="irl">IRL (In Real Life)</option>
+                    </select>
+                </div>
+                
+                <!-- Camera and Microphone Selection -->
+                <div class="form-group">
+                    <label for="cameraSelect">Camera</label>
+                    <select id="cameraSelect" class="form-control">
+                        <option value="">No Camera</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="microphoneSelect">Microphone</label>
+                    <select id="microphoneSelect" class="form-control">
+                        <option value="">No Microphone</option>
+                    </select>
+                </div>
+                
+                <!-- Stream Actions -->
+                <div class="stream-actions">
+                    <button id="startStreamBtn" class="btn-stream btn-primary">
+                        <i class="fas fa-broadcast-tower"></i> Start Streaming
+                    </button>
+                    <button id="stopStreamBtn" class="btn-stream btn-danger" style="display: none;">
+                        <i class="fas fa-stop"></i> End Stream
+                    </button>
+                    <button id="testStreamBtn" class="btn-stream btn-outline">
+                        <i class="fas fa-video"></i> Test Stream
+                    </button>
+                </div>
+                
+                <!-- Stream Status -->
+                <div id="streamStatus" class="stream-status" style="display: none;">
+                    <div class="status-indicator status-live"></div>
+                    <span>You're live! Streaming to your audience</span>
+                    <div class="viewer-count">
+                        <i class="fas fa-eye"></i>
+                        <span id="viewerCount">0</span> viewers
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stream Info Card -->
+            <div class="stream-setup-card">
+                <h3><i class="fas fa-info-circle"></i> Streaming Tips</h3>
+                <ul>
+                    <li>Make sure you have a stable internet connection before going live</li>
+                    <li>Use a descriptive title to help viewers find your stream</li>
+                    <li>Higher quality streams require more bandwidth</li>
+                    <li>Interact with your viewers through the chat for better engagement</li>
+                    <li>Test your stream before going live to ensure everything works properly</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="main.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="discover.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>Discover</span>
+        </a>
+        <a href="updates.html" class="nav-item">
+            <i class="fas fa-newspaper"></i>
+            <span>Updates</span>
+        </a>
+        <a href="go-live.html" class="nav-item active">
+            <i class="fas fa-broadcast-tower"></i>
+            <span>Live</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/go-live.js"></script>
+</body>
+</html>

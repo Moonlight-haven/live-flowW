@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Help & Support – Live Flow</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{--primary:#9147ff;--dark:#0e0e10;--card:#18181b;--border:#3a3a3d;--text:#efeff1;--muted:#adadb8;--radius:12px}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+    body{background:var(--dark);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+    header{background:var(--card);padding:14px 16px;display:flex;align-items:center}
+    header a{color:var(--text);font-size:20px;margin-right:12px}
+    h1{font-size:22px;font-weight:600}
+    main{flex:1;padding:16px;max-width:600px;margin:auto;width:100%}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+    .link{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
+    .link:last-child{border:none}
+    .link i{margin-right:12px;color:var(--primary)}
+    .form-group{margin-bottom:15px}
+    label{display:block;margin-bottom:6px;font-weight:600;font-size:15px}
+    textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--border);background:var(--dark);color:var(--text);min-height:100px;resize:vertical}
+    .btn{width:100%;padding:14px;border:none;border-radius:var(--radius);background:var(--primary);color:#fff;font-size:16px;font-weight:600}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000a;padding:12px 20px;border-radius:var(--radius);display:none}
+    .toast.show{display:block;animation:fade .3s}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+  </style>
+</head>
+<body>
+<header>
+  <a href="profile.html"><i class="fas fa-arrow-left"></i></a>
+  <h1>Help & Support</h1>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Resources</h2>
+    <a href="https://liveflow.com/kb" class="link"><i class="fas fa-book"></i>Knowledge Base</a>
+    <a href="https://liveflow.com/video-tutorials" class="link"><i class="fas fa-video"></i>Video Tutorials</a>
+    <a href="https://liveflow.com/forums" class="link"><i class="fas fa-users"></i>Community Forums</a>
+    <a href="https://status.liveflow.com" class="link"><i class="fas fa-newspaper"></i>Status Page</a>
+  </div>
+
+  <div class="card">
+    <h2>Contact Support</h2>
+    <div class="form-group">
+      <label>Issue Type</label>
+      <select id="issueType" class="btn" style="background:var(--dark);border:1px solid var(--border)">
+        <option>Streaming Problem</option><option>Account Issue</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Describe your issue…"></textarea>
+    </div>
+    <button class="btn" onclick="submitTicket()">Send Message</button>
+  </div>
+
+  <div class="card">
+    <h2>About Live Flow</h2>
+    <p>App Version: 2.4.1<br>Build: 20231115.1</p>
+    <button class="btn" style="background:var(--border)" onclick="checkUpdate()">Check for Updates</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = (m) => {
+    const t = document.getElementById('toast');
+    t.textContent = m;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  };
+  const submitTicket = () => toast('Ticket sent! We’ll reply soon.');
+  const checkUpdate = () => toast('You’re on the latest version.');
+</script>
+</body>
+</html>
